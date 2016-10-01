@@ -11,7 +11,7 @@ The first class considers the classification process as distinction between true
 The second class adds to the first type of classification another one which distinguishes between the benign lesions and the malign ones.
 proposed a system which automatically detects lung lesions from chest radio graphs. The system extracts a set of candidate
 regions by applying to the radio graph three different multi-scale schemes.
-Support Vector Machines (SVMs), using as input different sets of features, has been successfully
+**Support Vector Machines** (SVMs), using as input different sets of features, has been successfully
 applied for the classification of chest lesions to benign and malign.
 
 Selected Features  size, circularity, x-fraction, y-fraction, skewness, kurtosis, homogeneity, correlation
