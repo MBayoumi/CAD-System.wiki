@@ -40,3 +40,54 @@ Data set is JSRT.
 Result,
 By accepting 2 nodule candidates per image, we already have an overall probability of 51% to have located the nodule (if there is one in the image) and by accepting 10 candidates per image this chance increases to 69%. If we ignore the very subtle and extremely subtle nodules, these chances are respectively 69% and 85%.
 
+
+
+3-**Optimal image feature set for detecting lung nodules on chest X-ray images**, by Jun Wei, in Graduate School of Bio-Applications and Systems Engineering Tokyo University of Agriculture and Technology 
+
+CAD system consists of four processing steps: 1) location of tumor candidates by using adaptive ring filter, 2) extraction of the boundaries of tumor candidates, 3)extraction of feature parameters, 4) discrimination between the normal and the abnormal regions.
+Adaptive ring filter, which is a kind of convergence index filter (CI filter), is employed to extract tumor candidates.
+It evaluates the degree of convergence of gradient vectors to the pixel of interest.Its output does not depend on the contrast of the region of interest to its background.
+Actually, we have found highly ranked local peaks of the outputs of the adaptive ring filter correspond to the summit of tumors.
+In this work, the top 25 peaks on each X-ray image are detected as the tumor candidate location. At each tumor candidate location, the boundary of the candidate is estimated by using a two-step process.
+In the first step, Iris filter, which is another kind of CI filter, is used to estimate the fuzzy boundary.
+Then, SNAKES algorithm is applied to the output image of the Iris filter to obtain the boundary of the tumor candidate.
+It is called a suspicious region (SR), Feature parameters are calculated for each SR. The discrimination between the normal and the abnormal regions is performed using a statistical method based on the Maharanobis distance measure. 
+Features,are extracted from each of multi-resolution images. Various kinds of filtering or transformation such as Fourier transform, Wavelet transform, spatial difference, Iris filtering, adaptive ring filtering. can be applied to each image. Those transformed images give another various kinds of features. The total number of features extracted from the multi-scale images and their transformed ones can be well over one thousand. Among them we can expect to derive the optimal feature set by which the performance of the CAD system can be vastly improved. This project is the work-in-progress and this paper shows the results of the preliminary study using the original images reduced by 114. Spatial resolution of the original image is 0.175mm per pixel and that of the reduced image is 0.7mm per pixel.
+
+
+Features
+Four kinds of filtered images, that is, the original image reduced by 114, the output images
+of the iris filter and the adaptive ring filter, and the difference image obtained by applying
+the Sobel filter were used to extract features, and the number of features examined in the
+following experiments is 210. These features can be categorized into four types as follows.
+(I) Geometric Features
+Six geometric features are calculated from the binary SR region. They are Spreadness,
+Circularity, Area, Equivalent radius, Distance from the candidate point to the pulmonary
+hilum, and Flatness.
+(2) Contrast Features
+Generally, tumor region is brighter than its background on x-ray image. So, the contrast
+information can be used as features. In this work, nine kinds of features [12] are
+calculated from SR regions on each of 4 kinds of filtered images. The total number of
+features related to the contrast is 36.
+(3) First-Order Statistics
+First-order statistics are calculated from two histograms of the grey-scale values. They are
+obtained from two regions. One is called the inner region which covers the core region of
+SR. The other one is called the outer region which corresponds to the boundary area of
+SR. The histograms are obtained from 4 kinds of filtered images. Features calculated from each histogram include mean, standard deviation, contrast, skewness, kurtosis, energy and
+entropy. The total number of first-order statistical features is 56.
+(4) Second-Order Statistics
+Co-occurrence matrix method has been adopted to extract features of second-order statistics.
+They are obtained by using Haralick transformation. Co-occurrence matrix is the two-dimensional histograms of the frequency of the joint occurrences of two pixels with a displacement and an orientation. In this work, they were set to 2 pixels and 90°, respectively. Co-occurrence matrices are obtained from the inner and the outer regions of each SR. The fourteen scalar statistical properties were calculated from a co-occurrence matrix. Four kinds of filtered images were used to calculate it. Therefore, the total number of features related to the second-order statistics is 112.
+
+
+Data set is JSRT.
+
+
+Result,
+The optimal feature set among 210 features has been identified using the forward stepwise
+selection method. The average number of false positives per image attained by the optimal
+feature set is as low as 5.4 per image where the true positive detection rate is 80%. The
+spatial resolution of the X-ray images used in this paper is 0.7mm per pixel. It is low
+enough to remove fine structures of candidate regions. However the experimental results
+shown in this paper is promising. Experiments using images with higher spatial resolution
+and much more features are now in progress.
