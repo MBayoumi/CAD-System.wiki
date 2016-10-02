@@ -91,3 +91,26 @@ spatial resolution of the X-ray images used in this paper is 0.7mm per pixel. It
 enough to remove fine structures of candidate regions. However the experimental results
 shown in this paper is promising. Experiments using images with higher spatial resolution
 and much more features are now in progress.
+
+
+
+4-**Nodule Detection in Chest Radiographs**, by Burçin Buket Oğul, in Sabanci University, Faculty of Engineering and Natural Sciences, Istanbul, Turkey
+
+Nodule Candidate Detection and Segmentation For nodule candidate detection we first employ an intensity based blob detection algorithm, Lindeberg’s multi-scale blob detection scheme . The idea of this Laplacian of the Gaussian (LoG) based algorithm is to extract blobs by detecting scale-space maxima. Using 154 images, this algorithm missed 10 positives before feature extraction process with an average of 164 false positives per image.
+As a result of the high number of false positives, we try to use a different methodology to extract possible nodule
+regions. Rather than using intensity based methods, we study Convergence Index (CI) based methods which are proven to be the best nodule candidate detectors throughout different types of detectors.
+
+Features,
+In literature there is a wide range of feature set to describe each nodule candidate For each nodule candidate, we extract a total of six sets of features:Position features,Texture features useful for classification.
+Intensity features: Several values are calculated to describe the gray level distribution of the pixels inside and
+outside of the nodule region.
+Gaussian features: Since we do not have a prior knowledge about the size of the nodules, we use the multi-scale
+Gaussian filterbank, Gradient features: Except the value that comes from the Entropy of the Gradients, all of the computed values, Gradient Magnitude, Radial Deviation and Radial Gradient, are inspired from [3]. To our knowledge, Entropy of the Gradients has not been used in the literature before.
+Detector features: These features are calculated using Hessian matrix of LCE image
+
+Dataset is JSRT
+
+
+Results,
+CI filter results with 42 False Positives (FP) per image but missed 30 nodules on resampled images. Only 1 nodule
+out of all missed is related with threshold, while others are not visible even in CI results. In the second study with enhanced images we missed 8 nodules but number of FPs increased to 98. IRIS filter enhanced many structures but not nodules, resulting with too many fps per image and doesn’t seem promising. ARF on resampled images results with 13 missed nodules and an average of 95 false positive per image. Using enhanced image instead of resampled image does not provide any improvement on results. We missed 14 nodules and get 117 fps per image on our study with ARF on enhanced image. Using global thresholding technique on SBF as we did on other filters, we missed 23 nodules with an average of 88 fps. Local thresholding, Sauvola, in SBF reduces the missed nodules from 23 to 16 but increases fp per image from 88 to 115. We perform our final experiments on WCI filter. Using enhanced images as input to WCI filter, we missed 6 nodules and got 98 fps per image. Since we got optimal sensitivity/missed nodule count rate using WCI filter, we choose to use this filter as nodule candidate detection in our system.
