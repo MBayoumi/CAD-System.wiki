@@ -114,3 +114,38 @@ Dataset is JSRT
 Results,
 CI filter results with 42 False Positives (FP) per image but missed 30 nodules on resampled images. Only 1 nodule
 out of all missed is related with threshold, while others are not visible even in CI results. In the second study with enhanced images we missed 8 nodules but number of FPs increased to 98. IRIS filter enhanced many structures but not nodules, resulting with too many fps per image and doesn’t seem promising. ARF on resampled images results with 13 missed nodules and an average of 95 false positive per image. Using enhanced image instead of resampled image does not provide any improvement on results. We missed 14 nodules and get 117 fps per image on our study with ARF on enhanced image. Using global thresholding technique on SBF as we did on other filters, we missed 23 nodules with an average of 88 fps. Local thresholding, Sauvola, in SBF reduces the missed nodules from 23 to 16 but increases fp per image from 88 to 115. We perform our final experiments on WCI filter. Using enhanced images as input to WCI filter, we missed 6 nodules and got 98 fps per image. Since we got optimal sensitivity/missed nodule count rate using WCI filter, we choose to use this filter as nodule candidate detection in our system.
+
+
+
+**Computer Aided Diagnosis System based on Machine Learning Techniques for Lung Cancer**, by Hamada R. H. AI-Absi, in Faculty of Science and Information Technology University Teknologi PETRONAS,31750 Tronoh, Perak, Malaysia
+
+
+In this paper, machine learning techniques have been utilized to develop a computer-aided diagnosis system for lung cancer.
+The system consists of feature extraction phase, feature selection phase and classification phase.
+For feature extraction/selection, different wavelets functions have been applied in order to find the one that produced the highest accuracy.
+ClusteringK-nearest-neighbor algorithm has been developed/utilized for classification.
+Japanese Society of Radiological Technology's standard dataset of lung cancer has been used to test the system. The data set has 154 nodule regions (abnormal) and 92 non-nodule regions (normal).
+Accuracy levels of over 96% for classification have been achieved which demonstrate the merits of the proposed approach.
+
+
+a-Feature extraction is an important step in CAD systems.
+The extraction of features that represent medical images of specific organs is an important issue.
+Multi-resolution methods such as Wavelet Transform (WT) have been widely used in feature extraction due to its quality compared with other feature extraction methods.
+
+
+b-Classification
+A classifier that is a combination between K-means modified algorithm and K-Near Neighbor (K-NN) is applied in this research.
+This classifier was developed by Samir Brahim
+Cluster-K-Nearest Neighbor Classifier (C-K-NN)
+Cluster-K-Nearest Neighbor is a classifier that combines two algorithms that are K-means modified algorithm and KNearest
+neighbor. K-means is used to cluster the data into classes and sub-classes with a centre point to represent each
+class and K-Nearest Neighbor is used to classify new data by calculating the Euclidean distance between the centre
+point of each class and the new data. With this combination the classification is more accurate in less time.
+
+
+Dataset is JSRT
+
+
+Result, 
+
+![](https://scontent-cai1-1.xx.fbcdn.net/v/t34.0-12/14569643_1160708667285079_193062691_n.jpg?oh=bbb6ddb3a45a9cc53aa98f12869e9f0c&oe=57F48D1D)
