@@ -149,3 +149,48 @@ Dataset is JSRT
 Result, 
 
 ![](https://scontent-cai1-1.xx.fbcdn.net/v/t34.0-12/14569643_1160708667285079_193062691_n.jpg?oh=bbb6ddb3a45a9cc53aa98f12869e9f0c&oe=57F48D1D)
+
+
+
+Detection of Lung Nodule Candidates in Chest Radiographs, by Carlos S. Pereira
+
+
+Most of the proposed computer-aided diagnosis (CAD) systems adopt a two-stage approach, with an initial selection of nodule candidates, followed by the reduction of false positives, frequently based on the extraction of features and classification of the pre-selected areas.
+
+This paper presents an automated method for the selection of a set of lung nodule candidates, which can constitute the first stage of a CAD system for the detection of pulmonary nodules. The two lung field areas are initially enhanced
+with an innovative operator, the sliding band filter (SBF), which belongs to the class of convergence index (CI) filters. The result is further processed with a watershed segmentation method that divides each lung field into a set of nonoverlapping areas. Suspicious nodules locations are associated with the regions containing the highest regional maximum values. In order to reduce the influence of the blood vessels near the mediastinum, the filtered image is multiplied by a
+mask that assigns to each lung field point an a priori probability of belonging to a nodule. The proposed method, whose result is an ordered set of lung nodule candidate regions, is just the initial phase of a complete computer-aided diagnosis system for the detection of lung nodules in chest radiographs. The structure of the paper is as follows. The next section gives
+
+*** Enhancement ***
+methods => IF - ARF - SBF
+iris filter (IF)
+is an adaptive coin filter whose region of support can change in each direction.
+The adaptive ring filter (ARF) uses a ring-shaped region whose radius changes
+adaptively.
+SBF:
+The new enhancement filter proposed in this paper, called sliding band filter
+(SBF), is also a member of the CI filter class as its output is also a measure of
+the degree of convergence of gradient vectors.
+
+*** Detection of Lung Nodule Candidate Regions ***
+
+two phases:
+*aims at delineating and enhancing the lung field regions using the SBF
+*a probability value is assigned to each lung field pixel, and afterwards these two areas are subdivided into smaller non-overlapping regions,
+ with the goal of identifying probable locations of nodules.
+-output of SBF :image result  is strongly influenced by the blood vessels and bronchi that are located near the mediastinum.
+
+-a probability value is assigned to each lung field pixel according to equation
+ P(x) = 1 - e^-ax^n(1 - p0).
+
+-watershed segmentation
+
+
+Dataset JSRT
+
+Result:
+an average of two false positives per image, our method achieved a sensitivity of 0.45, while this value is increased to
+0.55 when four false positives are accepted. These results can be considered very
+promising, because we intend to use this initial set of candidates as input for a
+final stage of classification that will further validate or reject each one of these candidates as a probable lung nodule.
+
