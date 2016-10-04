@@ -52,7 +52,7 @@ In this work, the top 25 peaks on each X-ray image are detected as the tumor can
 In the first step, Iris filter, which is another kind of CI filter, is used to estimate the fuzzy boundary.
 Then, SNAKES algorithm is applied to the output image of the Iris filter to obtain the boundary of the tumor candidate.
 It is called a suspicious region (SR), Feature parameters are calculated for each SR. The discrimination between the normal and the abnormal regions is performed using a statistical method based on the Maharanobis distance measure. 
-Features,are extracted from each of multi-resolution images. Various kinds of filtering or transformation such as Fourier transform, Wavelet transform, spatial difference, Iris filtering, adaptive ring filtering. can be applied to each image. Those transformed images give another various kinds of features. The total number of features extracted from the multi-scale images and their transformed ones can be well over one thousand. Among them we can expect to derive the optimal feature set by which the performance of the CAD system can be vastly improved. This project is the work-in-progress and this paper shows the results of the preliminary study using the original images reduced by 114. Spatial resolution of the original image is 0.175mm per pixel and that of the reduced image is 0.7mm per pixel.
+Features,are extracted from each of multi-resolution images. Various kinds of filtering or transformation such as **Fourier transform, Wavelet transform, spatial difference, Iris filtering, adaptive ring filtering**. can be applied to each image. Those transformed images give another various kinds of features. The total number of features extracted from the multi-scale images and their transformed ones can be well over one thousand. Among them we can expect to derive the optimal feature set by which the performance of the CAD system can be vastly improved. This project is the work-in-progress and this paper shows the results of the preliminary study using the original images.
 
 
 Features
@@ -62,11 +62,10 @@ the Sobel filter were used to extract features, and the number of features exami
 following experiments is 210. These features can be categorized into four types as follows.
 (I) Geometric Features
 Six geometric features are calculated from the binary SR region. They are Spreadness,
-Circularity, Area, Equivalent radius, Distance from the candidate point to the pulmonary
-hilum, and Flatness.
+Circularity, Area, Equivalent radius, Distance from the candidate point to the pulmonary hilum, and Flatness.
 (2) Contrast Features
 Generally, tumor region is brighter than its background on x-ray image. So, the contrast
-information can be used as features. In this work, nine kinds of features [12] are
+information can be used as features. In this work, nine kinds of features are
 calculated from SR regions on each of 4 kinds of filtered images. The total number of
 features related to the contrast is 36.
 (3) First-Order Statistics
@@ -84,8 +83,8 @@ Data set is JSRT.
 
 
 Result,
-The optimal feature set among 210 features has been identified using the forward stepwise
-selection method. The average number of false positives per image attained by the optimal
+The optimal feature set among 210 features has been identified using the **forward stepwise**
+**selection method**. The average number of false positives per image attained by the optimal
 feature set is as low as 5.4 per image where the true positive detection rate is 80%. The
 spatial resolution of the X-ray images used in this paper is 0.7mm per pixel. It is low
 enough to remove fine structures of candidate regions. However the experimental results
@@ -99,13 +98,17 @@ and much more features are now in progress.
 Nodule Candidate Detection and Segmentation For nodule candidate detection we first employ an intensity based blob detection algorithm, Lindeberg’s multi-scale blob detection scheme . The idea of this Laplacian of the Gaussian (LoG) based algorithm is to extract blobs by detecting scale-space maxima. Using 154 images, this algorithm missed 10 positives before feature extraction process with an average of 164 false positives per image.
 As a result of the high number of false positives, we try to use a different methodology to extract possible nodule
 regions. Rather than using intensity based methods, we study Convergence Index (CI) based methods which are proven to be the best nodule candidate detectors throughout different types of detectors.
+CI filters use the directions of the gradient vectors in circular regions which have brightness values that decreases from center to edges. In these regions the gradients point towards the center of the object which results with a high CI value. We have studied 5 variations of CI filters: Convergence Index, Adaptive Ring Filter, Sliding Band Filter, IRIS Filter and Weighted Convergence Index (WCI) filters.
+WCI is different than regular CI filter in two ways. First, it operates on three different levels instead of one radius and then the weights are different for these levels, the highest being the closest to the center. After candidate detection and binarization of WCI image, we remove very small and large components which cannot be nodule by morphologic opening operator. Small components are described as the regions which have less connected pixels than 20 and large components are the ones which have more connected pixels than 400. Then we found regions that are not circular using two operators, ratioAxis and areaRatio. While the former found the elongated regions, the latter looks the ratio between area and axis lengths.To identify nodule boundaries, an adaptive distance based threshold algorithm is applied to each nodule
+candidate as explained in detail by [3]. To eliminate overlapping nodule candidates, the candidate with the highest WCI value is kept while others are removed.
+
 
 Features,
 In literature there is a wide range of feature set to describe each nodule candidate For each nodule candidate, we extract a total of six sets of features:Position features,Texture features useful for classification.
 Intensity features: Several values are calculated to describe the gray level distribution of the pixels inside and
 outside of the nodule region.
-Gaussian features: Since we do not have a prior knowledge about the size of the nodules, we use the multi-scale
-Gaussian filterbank, Gradient features: Except the value that comes from the Entropy of the Gradients, all of the computed values, Gradient Magnitude, Radial Deviation and Radial Gradient, are inspired from [3]. To our knowledge, Entropy of the Gradients has not been used in the literature before.
+Gaussian features: Since we do not have a prior knowledge about the size of the nodules, we use the **multi-scale**
+**Gaussian filter**, Gradient features: Except the value that comes from the Entropy of the Gradients, all of the computed values, Gradient Magnitude, Radial Deviation and Radial Gradient. To our knowledge, Entropy of the Gradients has not been used in the literature before.
 Detector features: These features are calculated using Hessian matrix of LCE image
 
 Dataset is JSRT
@@ -117,13 +120,13 @@ out of all missed is related with threshold, while others are not visible even i
 
 
 
-**Computer Aided Diagnosis System based on Machine Learning Techniques for Lung Cancer**, by Hamada R. H. AI-Absi, in Faculty of Science and Information Technology University Teknologi PETRONAS,31750 Tronoh, Perak, Malaysia
+5-**Computer Aided Diagnosis System based on Machine Learning Techniques for Lung Cancer**, by Hamada R. H. AI-Absi, in Faculty of Science and Information Technology University Teknologi PETRONAS,31750 Tronoh, Perak, Malaysia
 
 
 In this paper, machine learning techniques have been utilized to develop a computer-aided diagnosis system for lung cancer.
 The system consists of feature extraction phase, feature selection phase and classification phase.
 For feature extraction/selection, different wavelets functions have been applied in order to find the one that produced the highest accuracy.
-ClusteringK-nearest-neighbor algorithm has been developed/utilized for classification.
+Clustering K-nearest-neighbor algorithm has been developed/utilized for classification.
 Japanese Society of Radiological Technology's standard dataset of lung cancer has been used to test the system. The data set has 154 nodule regions (abnormal) and 92 non-nodule regions (normal).
 Accuracy levels of over 96% for classification have been achieved which demonstrate the merits of the proposed approach.
 
@@ -152,7 +155,7 @@ Result,
 
 
 
-Detection of Lung Nodule Candidates in Chest Radiographs, by Carlos S. Pereira
+6-Detection of Lung Nodule Candidates in Chest Radiographs, by Carlos S. Pereira
 
 
 Most of the proposed computer-aided diagnosis (CAD) systems adopt a two-stage approach, with an initial selection of nodule candidates, followed by the reduction of false positives, frequently based on the extraction of features and classification of the pre-selected areas.
