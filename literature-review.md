@@ -155,7 +155,7 @@ Result,
 
 
 
-6-Detection of Lung Nodule Candidates in Chest Radiographs, by Carlos S. Pereira
+7-Detection of Lung Nodule Candidates in Chest Radiographs, by Carlos S. Pereira
 
 
 Most of the proposed computer-aided diagnosis (CAD) systems adopt a two-stage approach, with an initial selection of nodule candidates, followed by the reduction of false positives, frequently based on the extraction of features and classification of the pre-selected areas.
